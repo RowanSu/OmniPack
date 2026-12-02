@@ -10,7 +10,7 @@ This is the official implementation of our papar:
 ![framework](assets/method.png)
 
 ## News
-
+- **[2026/12/01] OmniPack has been accepted by AAAI 2027!**
 - **[2026/09/27]** Released OmniPack code for **Qwen2.5-Omni**, with LMMs-Eval integration and baselines including [FastV, FastVid, VisionZip, VidCom2, OmniZip, ,OmniSIFT, SEATS, and their omni-modal variants](https://github.com/RowanSu/OmniPack#baselines).
 - **[2026/08/04]** Paper released on [arXiv](https://arxiv.org/abs/2608.03812).
 
