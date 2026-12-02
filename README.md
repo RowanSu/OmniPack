@@ -1,20 +1,44 @@
-# OmniPack: Training-free token compression for efficient omni-modal LLM inference
+<div align="center">
 
-This is the official implementation of our papar:
-**"OmniPack: Training-free token compression for efficient omni-modal LLM inference"**
+<h1>OmniPack: Training-free token compression for efficient omni-modal LLM inference</h1>
 
-> <a href="https://github.com/RowanSu" target="_blank">Wanshun Su</a>, <a href="https://scholar.google.com/citations?hl=zh-CN&user=d_-6W4YAAAAJ" target="_blank">Yang Shi</a>, <a href="" target="_blank">Feihu Liu</a>, <a href="" target="_blank">Ziwen Yu</a>, <a href="https://scholar.google.com/citations?user=8bSWUAgAAAAJ" target="_blank">Yan Min</a>, <a href="https://dblp.org/pid/81/10181-3.html" target="_blank">Zhuoran Zhang</a>, <a href="https://scholar.google.com/citations?hl=en&user=a_dDoucAAAAJ" target="_blank">Qixun Wang</a>, <a href="https://scholar.google.com/citations?user=CbH1UJAAAAAJ" target="_blank">Haotian Wang</a>, <a href="https://scholar.google.com/citations?user=Ec6IbxsAAAAJ" target="_blank">Shixuan Liu</a>, <a href="https://scholar.google.com/citations?user=COdftTMAAAAJ" target="_blank">Yuanxing Zhang</a>, <a href="https://scholar.google.com.hk/citations?user=QkNqUH4AAAAJ" target="_blank">Peng Wu</a>, <a href="https://dblp.org/pid/81/8757.html" target="_blank">Chengfu Huo</a>, <a href="https://scholar.google.com/citations?user=lFCLvOAAAAAJ" target="_blank">Liang Ding</a>
+<a href="https://arxiv.org/abs/2608.03812"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=white" alt="arXiv Paper"></a>&ensp;
+<a href="https://huggingface.co/papers/2608.03812"><img src="https://img.shields.io/badge/Hugging%20Face-Paper-FFD21E?logo=huggingface&logoColor=black" alt="Hugging Face Paper"></a>&ensp;
+<a href="https://github.com/RowanSu/OmniPack"><img src="https://img.shields.io/badge/GitHub-Code-black?logo=github" alt="GitHub Code"></a>&ensp;
+<a href="https://github.com/RowanSu/OmniPack/stargazers"><img src="https://img.shields.io/github/stars/RowanSu/OmniPack?style=social" alt="GitHub stars"></a>
 
-[![arXiv](https://img.shields.io/badge/arXiv-2608.03812-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2608.03812)
+<p>
+<a href="https://github.com/RowanSu">Wanshun Su</a> ·
+<a href="https://scholar.google.com/citations?hl=zh-CN&user=d_-6W4YAAAAJ">Yang Shi</a> ·
+<a href="https://github.com/RowanSu/OmniPack/tree/main">Feihu Liu</a> ·
+<a href="https://github.com/RowanSu/OmniPack/tree/main">Ziwen Yu</a> ·
+<a href="https://scholar.google.com/citations?user=8bSWUAgAAAAJ">Yan Min</a> ·
+<a href="https://dblp.org/pid/81/10181-3.html">Zhuoran Zhang</a> ·
+<a href="https://scholar.google.com/citations?hl=en&user=a_dDoucAAAAJ">Qixun Wang</a><br>
+<a href="https://scholar.google.com/citations?user=CbH1UJAAAAAJ">Haotian Wang</a> ·
+<a href="https://scholar.google.com/citations?user=Ec6IbxsAAAAJ">Shixuan Liu</a> ·
+<a href="https://scholar.google.com/citations?user=COdftTMAAAAJ">Yuanxing Zhang</a> ·
+<a href="https://scholar.google.com.hk/citations?user=QkNqUH4AAAAJ">Peng Wu</a> ·
+<a href="https://dblp.org/pid/81/8757.html">Chengfu Huo</a> ·
+<a href="https://scholar.google.com/citations?user=lFCLvOAAAAAJ">Liang Ding</a>
+</p>
+
+</div>
+
+<hr>
+
+## 📢 News
+- **[2026/12/01] OmniPack has been accepted by AAAI 2027🎉🎉🎉!**
+- **[2026/09/27]** Released OmniPack code for **Qwen2.5-Omni**, with LMMs-Eval integration and baselines including [FastV, FastVid, VisionZip, VidCom2, OmniZip, OmniSIFT, SEATS, and their omni-modal variants](https://github.com/RowanSu/OmniPack#baselines).
+- **[2026/08/04]** Paper released on [arXiv](https://arxiv.org/abs/2608.03812).
+
+## 🧩 Overview
 
 ![framework](assets/method.png)
 
-## News
-- **[2026/12/01] OmniPack has been accepted by AAAI 2027!**
-- **[2026/09/27]** Released OmniPack code for **Qwen2.5-Omni**, with LMMs-Eval integration and baselines including [FastV, FastVid, VisionZip, VidCom2, OmniZip, ,OmniSIFT, SEATS, and their omni-modal variants](https://github.com/RowanSu/OmniPack#baselines).
-- **[2026/08/04]** Paper released on [arXiv](https://arxiv.org/abs/2608.03812).
+> **Abstract:** Omni-modal large language models (Omni-LLMs) have achieved remarkable performance on audio-visual understanding tasks, but processing increasingly long and highly redundant visual and audio token sequences incurs substantial computational overhead, demanding aggressive token compression for efficient deployment. Existing compression methods often degrade at low token budgets: pre-LLM compression may discard structurally important and globally distributed evidence before sufficient multimodal interaction, whereas inner-LLM compression often underexploits query-conditioned audio-visual collaboration. To address these limitations, we propose **OmniPack**, a training-free two-stage framework that preserves structural evidence early and exploits task-relevant multimodal semantics later. Before the LLM, OmniPack removes structural redundancy using modality-specific importance, global coverage, and similarity-aware merging. After sufficient multimodal interaction, it further consolidates diverse, task-relevant representations through textual guidance and audio-visual collaboration. By coordinating structural compression before the LLM with semantic refinement within the LLM, OmniPack enables more aggressive token compression while preserving downstream performance. Extensive experiments on five benchmarks with three Omni-LLM backbones demonstrate that OmniPack consistently achieves the best performance–efficiency trade-off across diverse retention ratios, outperforming all existing methods. Notably, on Qwen2.5-Omni-7B, OmniPack preserves 98.0% of the original performance while reducing FLOPs to 16.7%, and still retains 92.9% of the original performance with only 6.8% of the original FLOPs.
 
-## Highlight
+## ✨ Highlight
 
 - We identify limitations of existing Omni-LLM compression under aggressive token budgets: inadequate long-range audio-visual structure modeling and insufficient exploitation of query-conditioned cross-modal evidence.
 
@@ -22,7 +46,7 @@ This is the official implementation of our papar:
 
 - Experiments across multiple Omni-LLMs and benchmarks show that OmniPack preserves strong multimodal understanding while substantially reducing computation and accelerating inference.
 
-## Code release
+## 🚀 Code release
 
 - [x] OmniPack core implementation for Qwen2.5-Omni.
 - [x] Unified LMMs-Eval model wrapper and benchmark adaptations.
@@ -31,7 +55,7 @@ This is the official implementation of our papar:
       VisionZip-Omni, VidCom2, OmniZip, OmniSIFT, and SEATS baselines.
 - [ ] OmniPack support and code release for MiniCPM.
 
-## Repository structure
+## 📁 Repository structure
 
 ```text
 OmniPack/
@@ -53,7 +77,7 @@ OmniPack/
 └── requirements.txt
 ```
 
-## Installation
+## 🛠️ Installation
 
 Python 3.10 is recommended.
 
@@ -91,7 +115,7 @@ Review the launcher files before running an evaluation:
   # export HF_ENDPOINT=https://hf-mirror.com
   ```
 
-## Data preparation
+## 📦 Data preparation
 
 Download each benchmark's annotations and media, then update the corresponding
 task configuration under `lmms-eval/lmms_eval/tasks/` if your local paths
@@ -105,7 +129,7 @@ differ from the defaults.
 | VideoMME    | [lmms-lab/Video-MME](https://huggingface.co/datasets/lmms-lab/Video-MME)       | [lmms-lab/Video-MME](https://huggingface.co/datasets/lmms-lab/Video-MME)               | `videomme`      |
 | LVOmniBench | [RowanSu/LVOmniBench](https://huggingface.co/datasets/RowanSu/LVOmniBench)     | [KD-TAO/LVOmniBench](https://huggingface.co/datasets/KD-TAO/LVOmniBench)               | `lvomnibench`   |
 
-## Evaluation
+## 📊 Evaluation
 
 Each method-specific script defines two editable arrays:
 
@@ -144,7 +168,7 @@ bash scripts/eval_qwen2_5_omni_omnisift.sh
 bash scripts/eval_qwen2_5_omni_vidcom2.sh
 ```
 
-## Acknowledgements
+## 🤝 Acknowledgements
 
 This repository builds on
 [Qwen2.5-Omni](https://github.com/QwenLM/Qwen2.5-Omni),
@@ -152,11 +176,11 @@ This repository builds on
 [OmniZip](https://github.com/KD-TAO/OmniZip), and
 [SEATS](https://github.com/xxayt/SEATS).
 
-## Contact
+## 📬 Contact
 
-If you have any questions, please feel free to contact me at suws0616@gmail.com
+If you have any questions, please feel free to contact me at suws0616@gmail.com.
 
-## Citation
+## 📝 Citation
 
 If you find this work useful, please consider citing:
 
