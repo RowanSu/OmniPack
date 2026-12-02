@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>OmniPack: Training-free token compression for efficient omni-modal LLM inference</h1>
+<h1>OmniPack: Unified Token Compression for Efficient Omni-modal Large Language Models</h1>
 
 <a href="https://arxiv.org/abs/2608.03812"><img src="https://img.shields.io/badge/arXiv-Paper-b31b1b?logo=arxiv&logoColor=white" alt="arXiv Paper"></a>&ensp;
 <a href="https://huggingface.co/papers/2608.03812"><img src="https://img.shields.io/badge/Hugging%20Face-Paper-FFD21E?logo=huggingface&logoColor=black" alt="Hugging Face Paper"></a>&ensp;
